@@ -1,5 +1,6 @@
 import plugin from "../plugin.json";
 import { createCompletionSource } from "./editor/completion.js";
+import { createCompletionInfo } from "./editor/completionInfo.js";
 import { createDuckyLanguage } from "./editor/highlight.js";
 import { createLinter, lintState } from "./editor/lint.js";
 import { installRunButton } from "./editor/runButton.js";
@@ -44,7 +45,8 @@ class DuckyScriptPlugin {
 		const duckyLanguage = createDuckyLanguage(language, {
 			autocomplete: createCompletionSource(autocomplete),
 		});
-		const extensions = [duckyLanguage, createLinter(lint)];
+		const completionInfo = createCompletionInfo(autocomplete);
+		const extensions = [duckyLanguage, createLinter(lint), completionInfo];
 
 		editorLanguages.register(MODE, EXTENSIONS, "DuckyScript", () => extensions, {
 			aliases: ["ducky", "duckyscript"],
@@ -53,6 +55,7 @@ class DuckyScriptPlugin {
 		const flipperExtensions = [
 			createFlipperLanguage(language, { autocomplete: createFlipperCompletion(autocomplete) }),
 			createFlipperLinter(lint),
+			completionInfo,
 		];
 		editorLanguages.register(FLIPPER_MODE, [], "Flipper BadUSB", () => flipperExtensions, {
 			aliases: ["flipper", "badusb", "flipper badusb"],
@@ -101,6 +104,7 @@ class DuckyScriptPlugin {
 		if (!this.registered) return;
 		acode.require("editorLanguages")?.unregister(MODE);
 		acode.require("editorLanguages")?.unregister(FLIPPER_MODE);
+		document.getElementById("ducky-completion-info-css")?.remove();
 		this.uninstallAutoMode?.();
 		this.uninstallAutoMode = null;
 		acode.removeCommand(COMMAND_PROBLEMS);
