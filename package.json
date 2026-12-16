@@ -1,6 +1,6 @@
 {
   "name": "acode-duckyscript",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "private": true,
   "type": "module",
   "description": "DuckyScript 3.0 and Flipper Zero BadUSB support for Acode: highlighting, autocomplete, linting, dry run",
