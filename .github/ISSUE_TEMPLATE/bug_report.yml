@@ -1,0 +1,37 @@
+name: Bug report
+description: Something in the editor or the dry run doesn't work as expected
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: Please don't paste real credentials, loot or private data into issues.
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened?
+      description: What you did, what you expected, and what happened instead.
+    validations:
+      required: true
+  - type: textarea
+    id: script
+    attributes:
+      label: Script
+      description: The smallest script that shows the problem.
+      render: text
+  - type: dropdown
+    id: language
+    attributes:
+      label: Language mode
+      options:
+        - DuckyScript 3.0 (USB Rubber Ducky)
+        - Flipper BadUSB (Momentum)
+    validations:
+      required: true
+  - type: input
+    id: versions
+    attributes:
+      label: Versions
+      description: Plugin version, Acode version, Android version
+      placeholder: "plugin 1.0.0, Acode 1.13.8, Android 14"
+    validations:
+      required: true

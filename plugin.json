@@ -1,0 +1,21 @@
+{
+  "$schema": "https://acode.app/schema/plugin/v0.1.0.json",
+  "id": "jimmysmaths.duckyscript",
+  "name": "DuckyScript",
+  "main": "main.js",
+  "version": "1.0.0",
+  "readme": "README.md",
+  "changelogs": "CHANGELOG.md",
+  "icon": "icon.png",
+  "files": [],
+  "minVersionCode": 1029,
+  "license": "MIT",
+  "keywords": ["duckyscript", "ducky", "rubber ducky", "hak5", "payload", "language"],
+  "price": 0,
+  "permissions": [],
+  "author": {
+    "name": "Jimmy",
+    "email": "jimmylearning@pm.me",
+    "github": "JimmysMaths"
+  }
+}

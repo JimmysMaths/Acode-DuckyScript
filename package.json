@@ -1,0 +1,49 @@
+{
+  "name": "acode-duckyscript",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "DuckyScript 3.0 and Flipper Zero BadUSB support for Acode: highlighting, autocomplete, linting, dry run",
+  "keywords": [
+    "acode",
+    "acode-plugin",
+    "duckyscript",
+    "rubber-ducky",
+    "hak5",
+    "flipper-zero",
+    "badusb",
+    "codemirror"
+  ],
+  "author": "Jimmy <jimmylearning@pm.me> (https://github.com/JimmysMaths)",
+  "homepage": "https://github.com/JimmysMaths/Acode-DuckyScript#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/JimmysMaths/Acode-DuckyScript.git"
+  },
+  "bugs": {
+    "url": "https://github.com/JimmysMaths/Acode-DuckyScript/issues"
+  },
+  "main": "dist/main.js",
+  "license": "MIT",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "dev": "node esbuild.config.mjs --serve",
+    "build": "node esbuild.config.mjs",
+    "test": "node --test test/*.test.js",
+    "check": "npm test && npm run build"
+  },
+  "browserslist": "cover 100%,not android < 5",
+  "devDependencies": {
+    "@codemirror/autocomplete": "^6.20.4",
+    "@codemirror/language": "^6.13.1",
+    "@codemirror/lint": "^6.9.8",
+    "@codemirror/state": "^6.7.6",
+    "@codemirror/view": "^6.44.3",
+    "@lezer/highlight": "^1.2.5",
+    "acode-plugin-types": "^1.13.8",
+    "esbuild": "^0.27.7",
+    "jszip": "^3.10.2"
+  }
+}
