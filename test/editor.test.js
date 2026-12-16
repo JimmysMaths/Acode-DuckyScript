@@ -130,3 +130,26 @@ test("snippets: fields are visited in the intended order", () => {
 	// first field = every copy of the counter name, selected together
 	assert.deepEqual(after.selection.ranges.map((r) => after.sliceDoc(r.from, r.to)), ["i", "i", "i", "i"]);
 });
+
+test("completion descriptions never cover the list on narrow screens", async () => {
+	const { _positionInfo: positionInfo } = await import("../src/editor/completionInfo.js");
+	const tooltip = () => {
+		const classes = new Set();
+		return { offsetHeight: 200, offsetWidth: 300, classList: { toggle: (c, on) => (on ? classes.add(c) : classes.delete(c)) }, classes };
+	};
+	const rect = (left, top, right, bottom) => ({ left, top, right, bottom });
+	// Phone: the list fills the width, so the description goes inside the selected row.
+	let t = tooltip();
+	let r = positionInfo(null, rect(40, 500, 340, 700), rect(40, 500, 340, 530), rect(0, 0, 150, 80), rect(0, 0, 360, 800), t);
+	assert.match(r.style, /display: none/);
+	assert.ok(t.classes.has("ds-inline-info"));
+	// Wide screen: room on the right, the box floats beside the list as usual.
+	t = tooltip();
+	r = positionInfo(null, rect(40, 500, 340, 700), rect(40, 520, 340, 550), rect(0, 0, 250, 80), rect(0, 0, 1200, 800), t);
+	assert.equal(r.class, "cm-completionInfo-right");
+	assert.match(r.style, /top: 20px/);
+	assert.ok(!t.classes.has("ds-inline-info"));
+	// Only room on the left.
+	r = positionInfo(null, rect(800, 500, 1100, 700), rect(800, 500, 1100, 530), rect(0, 0, 250, 80), rect(0, 0, 1150, 800), tooltip());
+	assert.equal(r.class, "cm-completionInfo-left");
+});

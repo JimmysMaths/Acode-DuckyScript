@@ -9,6 +9,7 @@ First release.
 - Autocomplete: commands, keys, `ATTACKMODE` options, internal `$_` variables, your own variables, DEFINEs and functions, plus snippets.
 - Live checks: unclosed blocks, undeclared variables, unknown commands (with "did you mean"), bad expressions, invalid `REPEAT` and `ATTACKMODE` usage, and rules from the Hak5 docs (trailing spaces after `STRING` aren't typed, `DELAY` below 20 ms, `VID_`/`PID_` and `MAN_`/`PROD_`/`SERIAL_` must be used together).
 - Auto-indent inside `IF` / `WHILE` / `FUNCTION` / `BUTTON_DEF` blocks; `REM` comment toggling.
+- On phones, a suggestion's description shows inside the selected row instead of covering the other suggestions.
 - "DuckyScript: Show problems" command.
 
 **Flipper Zero BadUSB (Momentum)**
