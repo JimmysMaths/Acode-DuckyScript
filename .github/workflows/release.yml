@@ -1,0 +1,38 @@
+name: Release
+
+# Push a tag like v1.0.0 to build plugin.zip and publish a GitHub release with it.
+on:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci
+      - name: Check the tag matches plugin.json
+        run: |
+          version=$(node -p "require('./plugin.json').version")
+          if [ "v$version" != "$GITHUB_REF_NAME" ]; then
+            echo "Tag $GITHUB_REF_NAME does not match plugin.json version $version" >&2
+            exit 1
+          fi
+      - run: npm test
+      - run: npm run build
+      - run: test -s plugin.zip
+      - name: Publish release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          # Release notes: this version's section of CHANGELOG.md
+          version="${GITHUB_REF_NAME#v}"
+          awk -v v="$version" '/^## /{f=($2==v)} f&&!/^## /' CHANGELOG.md > notes.md
+          gh release create "$GITHUB_REF_NAME" plugin.zip --title "$GITHUB_REF_NAME" --notes-file notes.md

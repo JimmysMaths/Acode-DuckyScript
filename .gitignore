@@ -1,0 +1,23 @@
+# Dependencies
+node_modules/
+
+# Build output (made by `npm run build`; attach plugin.zip to a GitHub release instead)
+dist/
+plugin.zip
+
+# Logs and caches
+npm-debug.log*
+*.log
+.npm/
+.eslintcache
+
+# Editors and OS files
+.vscode/
+.idea/
+*.swp
+.DS_Store
+Thumbs.db
+
+# Local settings and secrets
+.env
+.env.*
